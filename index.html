@@ -70,6 +70,7 @@ body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family
 .fld{display:block;margin-bottom:12px}
 .fld span{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
 .fld input,.fld select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--screen);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.span2{grid-column:1/-1}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
 .info{background:var(--screen);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:13px;line-height:1.55;color:var(--muted)}
 .info b{color:var(--ink);font-weight:600}
@@ -134,9 +135,15 @@ body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family
     </div>
     </div>
     <div id="coal" hidden>
-      <label class="fld"><span>Ambil dari data</span><select id="src"></select></label>
-      <div id="info" class="info" hidden></div>
-      <label class="fld"><span>Nama catatan</span><input id="f-nama" type="text" autocomplete="off" placeholder="Misalnya PIT-01 Haji Deden"></label>
+            <div class="grid2">
+        <label class="fld span2"><span>Nama penambang</span><input id="f-nama" type="text" autocomplete="off"></label>
+        <label class="fld span2"><span>Nama perusahaan</span><input id="f-pt" type="text" autocomplete="off"></label>
+        <label class="fld"><span>Koordinat X</span><input id="f-x" inputmode="decimal" autocomplete="off" placeholder="500000"></label>
+        <label class="fld"><span>Koordinat Y</span><input id="f-y" inputmode="decimal" autocomplete="off" placeholder="9900000"></label>
+        <label class="fld"><span>Strike (°)</span><input id="f-st" inputmode="decimal" autocomplete="off" placeholder="200"></label>
+        <label class="fld"><span>Dip (°)</span><input id="f-dp" inputmode="decimal" autocomplete="off" placeholder="80"></label>
+        <label class="fld span2"><span>Keterangan</span><input id="f-ket" type="text" autocomplete="off" placeholder="Misalnya expose bukaan batubara"></label>
+      </div>
       <div class="grid2">
         <label class="fld"><span>Tebal (m)</span><input id="f-t" inputmode="decimal" autocomplete="off"></label>
         <label class="fld"><span>Berat jenis (ton/m³)</span><input id="f-bj" inputmode="decimal" autocomplete="off" value="1,3"></label>
@@ -150,8 +157,7 @@ body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family
         <div><small>Estimasi sumber daya</small><b id="o-s">—</b></div>
       </div>
       <p class="note">Tonase (ton) = tebal × panjang × tinggi × berat jenis. Isi kolom yang kamu punya; hasil yang datanya belum lengkap tidak dihitung.</p>
-      <p class="warn" id="warn" hidden></p>
-      <div class="actions">
+            <div class="actions">
         <button class="btn" id="save" type="button">Simpan hitungan</button>
         <button class="hist-btn" id="reset" type="button">Kosongkan isian</button>
       </div>
@@ -310,7 +316,6 @@ body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family
 </script>
 <script>
 (function(){
-  var D = {"pen":[{"nama":"HAJI DEDEN","pt":"CV. REHAN DARISKA","area":"MPK-57","pit":"PIT-01","x":530164.0,"y":9976985.0,"z":53.0,"sd":"N 200°E/82°","t":1.2,"tn":null,"pe":35.0,"te":6.0,"ps":50.0,"ts":6.0,"ket":"Expose bukaan batubara & Stok coal getting","xe":327.6,"xs":468.0},{"nama":"AMAT","pt":null,"area":"MPK-57","pit":"PIT-02","x":531624.0,"y":9979907.0,"z":37.0,"sd":"N 47°E/44°","t":1.3,"tn":null,"pe":50.0,"te":7.0,"ps":50.0,"ts":6.0,"ket":"Expose bukaan batubara","xe":637.0,"xs":273.0},{"nama":"FAISAL PIT 2","pt":"CV. REHAN DARISKA","area":null,"pit":"PIT-03","x":null,"y":null,"z":null,"sd":"N 203°E/83°","t":null,"tn":null,"pe":null,"te":null,"ps":100.0,"ts":10.0,"ket":"Expose bukaan batubara","xe":0.0,"xs":0.0},{"nama":"RAHMAD/AMAT","pt":"CV. REHAN DARISKA","area":null,"pit":"PIT-04","x":null,"y":null,"z":null,"sd":"N 203°E/83°","t":null,"tn":null,"pe":null,"te":null,"ps":100.0,"ts":10.0,"ket":"Expose bukaan batubara","xe":0.0,"xs":0.0},{"nama":"SABIRIN PIT 1","pt":"CV. NEGARA PANDAWA BERJAYA","area":"MPK-59","pit":"PIT-03","x":530441.0,"y":9979784.0,"z":51.0,"sd":"N 22°E/55°","t":0.7,"tn":null,"pe":30.0,"te":7.0,"ps":50.0,"ts":6.0,"ket":"Expose bukaan batubara","xe":191.1,"xs":273.0},{"nama":"IRWANI","pt":"CV. RAFI PRIMA MANDIRI","area":"MPK-58","pit":"PIT-04","x":532329.0,"y":9982170.0,"z":56.0,"sd":"N 24°E/81°","t":0.7,"tn":null,"pe":null,"te":null,"ps":0.0,"ts":0.0,"ket":"Mine Out","xe":0.0,"xs":0.0},{"nama":"WAHYU","pt":"CV. SANTAN INDOMINING PRATAMA","area":"MPK-Perahu","pit":"PIT-05","x":532308.0,"y":9982971.0,"z":64.0,"sd":null,"t":null,"tn":null,"pe":null,"te":null,"ps":0.0,"ts":0.0,"ket":"Buka Pit Baru","xe":0.0,"xs":0.0},{"nama":"HAJI MAULANA PIT 1","pt":"CV. ANUGERAH ABADI 313","area":"MPK-Kacangan","pit":"PIT-06","x":533650.0,"y":9986507.0,"z":52.0,"sd":"N 20°E/80°","t":0.8,"tn":null,"pe":null,"te":null,"ps":50.0,"ts":6.0,"ket":"Mine Out","xe":0.0,"xs":312.0},{"nama":"HAJI MAULANA PIT 2","pt":"CV. ANUGERAH ABADI 313","area":"MPK-Kacangan","pit":"PIT-07","x":533590.0,"y":9986400.0,"z":57.0,"sd":"N 22°E/80°","t":0.8,"tn":null,"pe":30.0,"te":6.0,"ps":50.0,"ts":6.0,"ket":"Expose bukaan batubara & Stok coal getting","xe":187.20000000000002,"xs":312.0},{"nama":"HAJI MAULANA PIT 3","pt":"CV. ANUGERAH ABADI 313","area":"MPK-Kacangan","pit":"PIT-08","x":533527.0,"y":9986221.0,"z":45.0,"sd":"N 21°E/82°","t":1.0,"tn":null,"pe":35.0,"te":6.0,"ps":60.0,"ts":0.0,"ket":"Expose bukaan batubara","xe":273.0,"xs":0.0},{"nama":"HAJI IBUNG PIT 1","pt":"CV.ANTUNG BERJAYA","area":"MPK-57","pit":"PIT-09","x":530441.0,"y":9977498.0,"z":58.0,"sd":"N 20°E/80°","t":1.0,"tn":null,"pe":null,"te":null,"ps":0.0,"ts":0.0,"ket":"Mine Out & Stock coal getting","xe":0.0,"xs":0.0},{"nama":"HAJI IBUNG PIT 2","pt":"CV.ANTUNG BERJAYA","area":"MPK-Kacangan","pit":"PIT-10","x":532684.0,"y":9984561.0,"z":68.0,"sd":"N 26°E/82°","t":0.5,"tn":null,"pe":35.0,"te":6.0,"ps":70.0,"ts":6.0,"ket":"Expose bukaan batubara","xe":136.5,"xs":273.0},{"nama":"HAJI IBUNG PIT 3","pt":"CV.ANTUNG BERJAYA","area":"MPK-Kacangan","pit":"PIT-11","x":532767.0,"y":9984581.0,"z":64.0,"sd":"N 25°E/81°","t":0.6,"tn":null,"pe":20.0,"te":6.0,"ps":50.0,"ts":6.0,"ket":"Expose bukaan batubara","xe":327.6,"xs":819.0},{"nama":"HAJI IBUNG PIT 4","pt":"CV.ANTUNG BERJAYA","area":"MPK-Makarti","pit":"PIT-12","x":537180.0,"y":9989824.0,"z":74.0,"sd":"N 30°E/60°","t":2.8,"tn":null,"pe":40.0,"te":6.0,"ps":75.0,"ts":6.0,"ket":"Expose bukaan batubara","xe":873.6,"xs":1638.0},{"nama":"HERI AERO","pt":"CV. CEMERLANG INTI SAKTI","area":"MPK-Makarti","pit":"PIT-13","x":536805.0,"y":9990012.0,"z":56.0,"sd":"N 36°E/88°","t":1.2,"tn":null,"pe":30.0,"te":6.0,"ps":100.0,"ts":7.0,"ket":"Expose bukaan batubara","xe":280.8,"xs":1092.0},{"nama":"HERI AERO","pt":"CV. CEMERLANG INTI SAKTI","area":"MPK-Makarti","pit":"PIT-14","x":null,"y":null,"z":null,"sd":"N 33°E/83°","t":0.9,"tn":null,"pe":null,"te":null,"ps":null,"ts":null,"ket":null,"xe":200.0,"xs":0.0},{"nama":"HERI AERO","pt":"CV. CEMERLANG INTI SAKTI","area":"MPK-Makarti","pit":"PIT-15","x":null,"y":null,"z":null,"sd":"N 33°E/83°","t":null,"tn":null,"pe":null,"te":null,"ps":null,"ts":null,"ket":null,"xe":200.0,"xs":0.0},{"nama":"HERI AERO","pt":"CV. CEMERLANG INTI SAKTI","area":"MPK-Makarti","pit":"PIT-16","x":null,"y":null,"z":null,"sd":"N 33°E/83°","t":null,"tn":null,"pe":null,"te":null,"ps":null,"ts":null,"ket":null,"xe":200.0,"xs":0.0},{"nama":"DJUNIARTO","pt":"CV. IMANI JAYA ABADI","area":"MPK-Kacangan","pit":"PIT-14","x":533818.0,"y":9986670.0,"z":34.0,"sd":"N 25°E/79°","t":2.0,"tn":"Dua lapisan: 1,0 + 1,0","pe":null,"te":null,"ps":70.0,"ts":0.0,"ket":"Menunggu Ijin pemilik Lahan","xe":0.0,"xs":0.0},{"nama":"BUDI PIT1","pt":"CV. SAJADAH","area":"MPK-Kacangan","pit":"PIT-15","x":null,"y":null,"z":null,"sd":"N 30°E/81°","t":0.8,"tn":null,"pe":null,"te":null,"ps":null,"ts":null,"ket":null,"xe":0.0,"xs":0.0},{"nama":"BUDI","pt":"CV. SAJADAH","area":"MPK-K.Makasar","pit":"PIT-15","x":534567.0,"y":9987262.0,"z":45.0,"sd":"N 30°E/84°","t":2.2,"tn":"Dua lapisan: 1,0 + 1,2","pe":30.0,"te":6.0,"ps":70.0,"ts":6.0,"ket":"Expose bukaan batubara","xe":514.8000000000001,"xs":1201.2},{"nama":"FAISAL PIT 1","pt":"PT. RAFI PRIMA MANDIRI","area":"MPK-K.Makasar","pit":"PIT-16","x":534938.0,"y":9987369.0,"z":53.0,"sd":"N 29°E/80°","t":0.7,"tn":null,"pe":25.0,"te":6.0,"ps":30.0,"ts":6.0,"ket":"Expose bukaan batubara","xe":253.5,"xs":514.8000000000001},{"nama":"FAISAL PIT 2","pt":"PT. RAFI PRIMA MANDIRI","area":"MPK-Kacangan","pit":"PIT-17","x":535227.0,"y":9986690.0,"z":51.0,"sd":"N 31°E/56°","t":1.3,"tn":null,"pe":40.0,"te":7.0,"ps":75.0,"ts":6.0,"ket":"Expose bukaan batubara","xe":400.40000000000003,"xs":1287.0},{"nama":"FAISAL PIT 3","pt":"PT. RAFI PRIMA MANDIRI","area":"MPK-Kacangan","pit":"PIT-18","x":535309.0,"y":9986709.0,"z":39.0,"sd":"N 29°E/46°","t":1.0,"tn":null,"pe":30.0,"te":5.0,"ps":50.0,"ts":10.0,"ket":"Expose bukaan batubara","xe":195.0,"xs":650.0}],"tit":[[1,530110.0,9976847.0,203.0,83.0,1.3,100.0,10.0,1.3,1690.0],[2,530496.0,9977144.0,35.0,83.0,1.2,100.0,10.0,1.3,1560.0],[3,530473.0,9977462.0,23.0,85.0,0.8,100.0,10.0,1.3,1040.0],[4,530374.0,9977788.0,200.0,85.0,1.2,100.0,10.0,1.3,1560.0],[5,530475.0,9977860.0,200.0,85.0,1.2,100.0,10.0,1.3,1560.0],[6,530947.0,9978339.0,25.0,80.0,1.6,100.0,10.0,1.3,2080.0],[7,530484.0,9978340.0,20.0,85.0,1.6,100.0,10.0,1.3,2080.0],[8,530336.0,9978409.0,200.0,84.0,0.8,100.0,10.0,1.3,1040.0],[9,530424.0,9978784.0,28.0,80.0,0.8,100.0,10.0,1.3,1040.0],[10,530465.0,9979005.0,28.0,85.0,1.0,100.0,10.0,1.3,1300.0],[11,530916.0,9979027.0,200.0,85.0,1.1,100.0,10.0,1.3,1430.0],[12,530750.0,9979210.0,200.0,85.0,1.1,100.0,10.0,1.3,1430.0],[13,530867.0,9979228.0,24.0,87.0,1.2,100.0,10.0,1.3,1560.0],[14,530786.0,9979900.0,20.0,85.0,0.8,100.0,10.0,1.3,1040.0],[15,531398.0,9979682.0,29.0,45.0,0.8,100.0,10.0,1.3,1040.0],[16,531521.0,9979758.0,22.0,45.0,1.0,100.0,10.0,1.3,1300.0],[17,531312.0,9979819.0,36.0,68.0,1.3,100.0,10.0,1.3,1690.0],[18,530928.0,9980276.0,37.0,80.0,1.1,100.0,10.0,1.3,1430.0],[19,531615.0,9980216.2496,35.0,55.0,1.2,100.0,10.0,1.3,1560.0],[20,531156.0,9980442.0,20.0,80.0,1.0,100.0,10.0,1.3,1300.0],[21,531158.0,9980661.0,220.0,35.0,1.0,100.0,10.0,1.3,1300.0],[22,531320.0,9980968.6789,200.0,70.0,1.8,100.0,10.0,1.3,2340.0],[23,531746.0,9980749.0,20.0,76.0,1.3,100.0,10.0,1.3,1690.0],[24,532111.7306,9980424.0,20.0,85.0,1.8,100.0,10.0,1.3,2340.0],[25,532224.0,9980247.0,25.0,80.0,1.2,100.0,10.0,1.3,1560.0],[26,532079.0,9981272.0,42.0,50.0,1.0,100.0,10.0,1.3,1300.0],[27,531753.0,9981389.2496,35.0,75.0,1.0,100.0,10.0,1.3,1300.0],[28,531606.0,9981529.6789,35.0,75.0,0.8,100.0,10.0,1.3,1040.0],[29,531963.0,9981793.6789,35.0,75.0,1.0,100.0,10.0,1.3,1300.0],[30,532542.0,9981860.6789,30.0,80.0,0.7,100.0,10.0,1.3,910.0],[31,532688.0,9981750.0,30.0,80.0,1.4,100.0,10.0,1.3,1820.0],[32,532931.0,9982030.0,150.0,55.0,1.4,100.0,10.0,1.3,1820.0],[33,532782.0,9982342.0,30.0,85.0,0.8,100.0,10.0,1.3,1040.0],[34,532893.0,9982892.0,23.0,85.0,0.9,100.0,10.0,1.3,1170.0],[35,532929.7306,9982999.0,15.0,80.0,0.7,100.0,10.0,1.3,910.0],[36,532231.1241,9982320.4139,30.0,80.0,1.0,100.0,10.0,1.3,1300.0],[37,532335.0,9982567.0,30.0,80.0,1.0,100.0,10.0,1.3,1300.0],[38,531844.0,9982381.0,125.0,60.0,0.7,100.0,10.0,1.3,910.0],[39,531612.0,9982371.0,130.0,80.0,1.1,100.0,10.0,1.3,1430.0],[40,531845.7128,9982720.0,30.0,82.0,0.8,100.0,10.0,1.3,1040.0],[41,531691.0,9983227.6789,200.0,80.0,1.1,100.0,10.0,1.3,1430.0],[42,532138.0,9983259.0,30.0,82.0,1.2,100.0,10.0,1.3,1560.0],[43,532211.0,9983837.0,30.0,82.0,1.1,100.0,10.0,1.3,1430.0],[44,532468.0,9984126.0,20.0,85.0,1.4,100.0,10.0,1.3,1820.0],[45,532867.0,9984096.0,200.0,85.0,1.5,100.0,10.0,1.3,1950.0],[46,533564.0,9983941.0,20.0,80.0,1.0,100.0,10.0,1.3,1300.0],[47,533444.0,9984147.0,20.0,85.0,1.1,100.0,10.0,1.3,1430.0],[48,532980.0,9985063.0,20.0,86.0,0.8,100.0,10.0,1.3,1040.0],[49,533305.0,9985249.2496,15.0,80.0,0.7,100.0,10.0,1.3,910.0],[50,533506.0,9985824.0,24.0,83.0,0.8,100.0,10.0,1.3,1040.0],[51,533366.3913,9986178.0,200.0,80.0,1.0,100.0,10.0,1.3,1300.0],[52,533147.0,9985843.0,20.0,85.0,1.1,100.0,10.0,1.3,1430.0],[53,533244.0,9986359.0,20.0,85.0,1.1,100.0,10.0,1.3,1430.0],[54,534112.0,9985385.0,25.0,80.0,1.0,100.0,10.0,1.3,1300.0],[55,534271.0,9985761.0,25.0,80.0,1.1,100.0,10.0,1.3,1430.0],[56,534800.0,9985856.0,35.0,65.0,1.1,100.0,10.0,1.3,1430.0],[57,534125.7306,9986314.0,28.0,85.0,0.8,100.0,10.0,1.3,1040.0],[58,534258.0,9986643.2496,25.0,85.0,0.8,100.0,10.0,1.3,1040.0],[59,534317.0,9986786.0,25.0,85.0,0.8,100.0,10.0,1.3,1040.0],[60,534628.0,9987143.2496,30.0,85.0,1.6,100.0,10.0,1.3,2080.0],[61,534605.7306,9986698.0,32.0,85.0,1.0,100.0,10.0,1.3,1300.0],[62,534922.0,9986905.0,30.0,80.0,1.0,100.0,10.0,1.3,1300.0],[63,535161.0,9986527.0,28.0,55.0,1.1,100.0,10.0,1.3,1430.0],[64,535439.0,9986947.2408,25.0,55.0,1.6,100.0,10.0,1.3,2080.0],[65,535570.0,9987166.0,35.0,70.0,1.4,100.0,10.0,1.3,1820.0],[66,534970.0,9987364.0,212.0,84.0,1.2,100.0,10.0,1.3,1560.0],[67,534806.0,534806.0,210.0,83.0,1.2,100.0,10.0,1.3,1560.0],[68,535204.0,9987989.0,20.0,85.0,1.5,100.0,10.0,1.3,1950.0],[69,535042.7306,9988119.0,210.0,83.0,1.1,100.0,10.0,1.3,1430.0],[70,533378.0,9986489.6789,25.0,80.0,1.1,100.0,10.0,1.3,1430.0],[71,533511.0,9986775.0,25.0,85.0,1.5,100.0,10.0,1.3,1950.0],[72,534230.0,9987626.0,20.0,85.0,1.2,100.0,10.0,1.3,1560.0],[73,533992.3258,9987665.7022,200.0,85.0,1.0,100.0,10.0,1.3,1300.0],[74,533998.6928,9987665.7022,200.0,85.0,1.0,100.0,10.0,1.3,1300.0],[75,533428.0,9988115.2496,210.0,65.0,0.9,100.0,10.0,1.3,1170.0],[76,533723.0,9988387.0,215.0,65.0,1.5,100.0,10.0,1.3,1950.0],[77,534164.0,9988012.0,25.0,85.0,1.0,100.0,10.0,1.3,1300.0],[78,534140.0,9988288.0,22.0,80.0,1.0,100.0,10.0,1.3,1300.0],[79,534225.0,9988251.0,22.0,80.0,0.8,100.0,10.0,1.3,1040.0],[80,534273.733,9988587.9416,21.0,85.0,0.8,100.0,10.0,1.3,1040.0],[81,536956.0,9989487.0,50.0,45.0,2.1,100.0,10.0,1.3,2730.0],[82,537203.0,9989833.0,35.0,65.0,2.1,100.0,10.0,1.3,2730.0],[83,537125.0,9990100.0,20.0,80.0,1.2,100.0,10.0,1.3,1560.0],[84,536911.0,9990008.0,20.0,80.0,1.2,100.0,10.0,1.3,1560.0],[85,536677.0,9990172.0,230.0,30.0,1.0,100.0,10.0,1.3,1300.0],[86,536767.0,9990399.0,285.0,27.0,0.8,100.0,10.0,1.3,1040.0],[87,536408.0,9990116.0,40.0,75.0,1.0,100.0,10.0,1.3,1300.0],[88,536268.0,9989962.0,40.0,50.0,1.0,100.0,10.0,1.3,1300.0],[89,536251.0,9989727.6789,230.0,70.0,1.5,100.0,10.0,1.3,1950.0],[90,536008.0,9989507.0,20.0,80.0,1.2,100.0,10.0,1.3,1560.0],[91,535924.0,9989548.0,30.0,70.0,1.3,100.0,10.0,1.3,1690.0],[92,536198.0,9989480.0,25.0,85.0,1.0,100.0,10.0,1.3,1300.0]]};
   var $ = function(id){ return document.getElementById(id); };
   var wrap = document.querySelector(".wrap");
   var tabs = document.querySelectorAll(".tab");
@@ -323,65 +328,22 @@ body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family
       wrap.classList.toggle("coal-mode", m === "coal");
     });
   });
-
-  var ids = ["t","bj","pe","te","ps","ts"], src = $("src"), info = $("info");
+  var ids = ["t","bj","pe","te","ps","ts"], texts = ["nama","pt","x","y","st","dp","ket"];
   function num(s){ var v = parseFloat(String(s).trim().replace(",", ".")); return isFinite(v) ? v : null; }
-  function put(id, v){ $("f-" + id).value = (v === null || v === undefined) ? "" : String(v).replace(".", ","); }
   function fmt(v){ return v.toLocaleString("id-ID", {maximumFractionDigits: 2}) + " ton"; }
   function product(a){ for (var i = 0; i < a.length; i++) if (a[i] === null) return null; return a.reduce(function(x, y){ return x * y; }, 1); }
-
-  function opt(parent, text, val){ var o = document.createElement("option"); o.value = val; o.textContent = text; parent.appendChild(o); }
-  opt(src, "Isi manual", "");
-  var g1 = document.createElement("optgroup"); g1.label = "Penambang (21 April 2024)";
-  D.pen.forEach(function(p, i){ opt(g1, p.pit + " · " + p.nama, "p" + i); });
-  var g2 = document.createElement("optgroup"); g2.label = "Titik sumber daya IUP";
-  D.tit.forEach(function(t, i){ opt(g2, "Titik " + t[0], "t" + i); });
-  src.appendChild(g1); src.appendChild(g2);
-
-  var excel = null;
-  function line(label, val){
-    if (!val) return;
-    var d = document.createElement("div"), b = document.createElement("b");
-    b.textContent = label + ": "; d.appendChild(b); d.appendChild(document.createTextNode(val)); info.appendChild(d);
-  }
-  function xy(x, y){ return (x !== null && y !== null) ? x + ", " + y : null; }
-
   function calc(){
     var t = num($("f-t").value), bj = num($("f-bj").value);
     var e = product([t, bj, num($("f-pe").value), num($("f-te").value)]);
     var s = product([t, bj, num($("f-ps").value), num($("f-ts").value)]);
     $("o-e").textContent = e === null ? "—" : fmt(e);
     $("o-s").textContent = s === null ? "—" : fmt(s);
-    var w = [];
-    if (excel) {
-      if (e !== null && excel.xe !== null && Math.abs(e - excel.xe) > 0.5) w.push("expose di Excel tercatat " + fmt(excel.xe));
-      if (s !== null && excel.xs !== null && Math.abs(s - excel.xs) > 0.5) w.push("sumber daya di Excel tercatat " + fmt(excel.xs));
-    }
-    $("warn").hidden = !w.length;
-    $("warn").textContent = w.length ? "Beda dengan hasil rumus: " + w.join("; ") + "." : "";
   }
-
-  src.addEventListener("change", function(){
-    var v = src.value; info.textContent = ""; excel = null;
-    if (!v) { info.hidden = true; calc(); return; }
-    var i = parseInt(v.slice(1), 10);
-    if (v[0] === "p") {
-      var p = D.pen[i]; excel = p;
-      put("t", p.t); put("bj", 1.3); put("pe", p.pe); put("te", p.te); put("ps", p.ps); put("ts", p.ts);
-      line("Penambang", p.nama); line("Perusahaan", p.pt); line("Area", p.area + " · " + p.pit);
-      line("Koordinat (X, Y)", xy(p.x, p.y)); line("Strike/Dip", p.sd); line("Lapisan", p.tn); line("Keterangan", p.ket);
-    } else {
-      var t = D.tit[i];
-      put("t", t[5]); put("bj", t[8]); put("pe", ""); put("te", ""); put("ps", t[6]); put("ts", t[7]);
-      line("Titik", String(t[0])); line("Koordinat (X, Y)", xy(t[1], t[2]));
-      line("Strike/Dip", (t[3] !== null ? t[3] + "°" : "-") + " / " + (t[4] !== null ? t[4] + "°" : "-"));
-    }
-    info.hidden = !info.childNodes.length; calc();
-  });
   ids.forEach(function(k){ $("f-" + k).addEventListener("input", calc); });
   $("reset").addEventListener("click", function(){
-    src.value = ""; info.hidden = true; info.textContent = ""; excel = null;
-    ids.forEach(function(k){ put(k, k === "bj" ? 1.3 : ""); }); calc();
+    ids.forEach(function(k){ $("f-" + k).value = k === "bj" ? "1,3" : ""; });
+    texts.forEach(function(k){ $("f-" + k).value = ""; });
+    calc();
   });
 })();
 </script>
@@ -399,6 +361,8 @@ body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family
   function pad(n){ return (n < 10 ? "0" : "") + n; }
   function stamp(){ var d = new Date(); return pad(d.getDate()) + "/" + pad(d.getMonth() + 1) + "/" + d.getFullYear() + " " + pad(d.getHours()) + ":" + pad(d.getMinutes()); }
   function msg(t){ $("saveMsg").textContent = t; }
+  var TXT = { nama: "f-nama", pt: "f-pt", x: "f-x", y: "f-y", st: "f-st", dp: "f-dp", ket: "f-ket" };
+  var NUM = { t: "f-t", bj: "f-bj", pe: "f-pe", te: "f-te", ps: "f-ps", ts: "f-ts" };
 
   /*XLSX-START*/
   var CRC = (function(){ var t = [], c, n, k; for (n = 0; n < 256; n++) { c = n; for (k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
@@ -435,9 +399,14 @@ body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family
   function cs(ref, text, s){ return '<c r="' + ref + '" t="inlineStr"' + (s ? ' s="' + s + '"' : "") + '><is><t xml:space="preserve">' + esc(text) + "</t></is></c>"; }
   function cn(ref, v){ return v === null ? "" : '<c r="' + ref + '"><v>' + v + "</v></c>"; }
   function cf(ref, f, v){ return '<c r="' + ref + '"' + (v === null ? ' t="str"' : "") + ' s="2"><f>' + f + "</f><v>" + (v === null ? "" : v) + "</v></c>"; }
+  function cx(ref, v){
+    v = (v === null || v === undefined) ? "" : String(v).trim();
+    if (!v) return "";
+    return /^-?\d+([.,]\d+)?$/.test(v) ? cn(ref, v.replace(",", ".")) : cs(ref, v);
+  }
   function buildXlsx(list){
-    var head = ["No", "Nama catatan", "Sumber data", "Tanggal simpan", "Tebal (m)", "Berat jenis (ton/m³)", "Panjang expose (m)", "Tinggi expose (m)", "Panjang sumber daya (m)", "Tinggi sumber daya (m)", "Estimasi expose (ton)", "Estimasi sumber daya (ton)"];
-    var cols = "ABCDEFGHIJKL", rows = '<row r="1">', i;
+    var head = ["No", "Nama penambang", "Nama perusahaan", "Tanggal simpan", "Koordinat X", "Koordinat Y", "Strike (°)", "Dip (°)", "Tebal (m)", "Berat jenis (ton/m³)", "Panjang expose (m)", "Tinggi expose (m)", "Panjang sumber daya (m)", "Tinggi sumber daya (m)", "Estimasi expose (ton)", "Estimasi sumber daya (ton)", "Keterangan"];
+    var cols = "ABCDEFGHIJKLMNOPQ", rows = '<row r="1">', i;
     for (i = 0; i < head.length; i++) rows += cs(cols[i] + "1", head[i], 1);
     rows += "</row>";
     var sumE = 0, sumS = 0;
@@ -445,16 +414,18 @@ body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family
       var n = k + 2, x = res(r);
       if (x.e !== null) sumE += x.e;
       if (x.s !== null) sumS += x.s;
-      rows += '<row r="' + n + '">' + cn("A" + n, k + 1) + cs("B" + n, r.nama) + cs("C" + n, r.sumber || "Manual") + cs("D" + n, r.tgl || "") +
-        cn("E" + n, r.t) + cn("F" + n, r.bj) + cn("G" + n, r.pe) + cn("H" + n, r.te) + cn("I" + n, r.ps) + cn("J" + n, r.ts) +
-        cf("K" + n, "IF(COUNT(E" + n + ",F" + n + ",G" + n + ",H" + n + ")=4,E" + n + "*F" + n + "*G" + n + "*H" + n + ',"")', x.e) +
-        cf("L" + n, "IF(COUNT(E" + n + ",F" + n + ",I" + n + ",J" + n + ")=4,E" + n + "*F" + n + "*I" + n + "*J" + n + ',"")', x.s) + "</row>";
+      rows += '<row r="' + n + '">' + cn("A" + n, k + 1) + cx("B" + n, r.nama) + cx("C" + n, r.pt) + cs("D" + n, r.tgl || "") +
+        cx("E" + n, r.x) + cx("F" + n, r.y) + cx("G" + n, r.st) + cx("H" + n, r.dp) +
+        cn("I" + n, r.t) + cn("J" + n, r.bj) + cn("K" + n, r.pe) + cn("L" + n, r.te) + cn("M" + n, r.ps) + cn("N" + n, r.ts) +
+        cf("O" + n, "IF(COUNT(I" + n + ",J" + n + ",K" + n + ",L" + n + ")=4,I" + n + "*J" + n + "*K" + n + "*L" + n + ',"")', x.e) +
+        cf("P" + n, "IF(COUNT(I" + n + ",J" + n + ",M" + n + ",N" + n + ")=4,I" + n + "*J" + n + "*M" + n + "*N" + n + ',"")', x.s) +
+        cx("Q" + n, r.ket) + "</row>";
     });
     var t = list.length + 2, last = list.length + 1;
-    rows += '<row r="' + t + '">' + cs("B" + t, "Total", 1) + cf("K" + t, "SUM(K2:K" + last + ")", sumE) + cf("L" + t, "SUM(L2:L" + last + ")", sumS) + "</row>";
-    var w = [5, 28, 30, 17, 10, 12, 14, 14, 16, 16, 16, 18], cx = "<cols>";
-    w.forEach(function(v, k){ cx += '<col min="' + (k + 1) + '" max="' + (k + 1) + '" width="' + v + '" customWidth="1"/>'; });
-    cx += "</cols>";
+    rows += '<row r="' + t + '">' + cs("B" + t, "Total", 1) + cf("O" + t, "SUM(O2:O" + last + ")", sumE) + cf("P" + t, "SUM(P2:P" + last + ")", sumS) + "</row>";
+    var w = [5, 24, 28, 17, 12, 12, 10, 10, 10, 12, 14, 14, 16, 16, 16, 18, 32], cxm = "<cols>";
+    w.forEach(function(v, k){ cxm += '<col min="' + (k + 1) + '" max="' + (k + 1) + '" width="' + v + '" customWidth="1"/>'; });
+    cxm += "</cols>";
     var X = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n', NS = 'http://schemas.openxmlformats.org/', R = NS + 'officeDocument/2006/relationships';
     return zip([
       { name: "[Content_Types].xml", text: X + '<Types xmlns="' + NS + 'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>' },
@@ -462,7 +433,7 @@ body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family
       { name: "xl/workbook.xml", text: X + '<workbook xmlns="' + NS + 'spreadsheetml/2006/main" xmlns:r="' + R + '"><sheets><sheet name="Hitungan" sheetId="1" r:id="rId1"/></sheets><calcPr fullCalcOnLoad="1"/></workbook>' },
       { name: "xl/_rels/workbook.xml.rels", text: X + '<Relationships xmlns="' + NS + 'package/2006/relationships"><Relationship Id="rId1" Type="' + R + '/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="' + R + '/styles" Target="styles.xml"/></Relationships>' },
       { name: "xl/styles.xml", text: X + '<styleSheet xmlns="' + NS + 'spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="4" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>' },
-      { name: "xl/worksheets/sheet1.xml", text: X + '<worksheet xmlns="' + NS + 'spreadsheetml/2006/main">' + cx + "<sheetData>" + rows + "</sheetData></worksheet>" }
+      { name: "xl/worksheets/sheet1.xml", text: X + '<worksheet xmlns="' + NS + 'spreadsheetml/2006/main">' + cxm + "<sheetData>" + rows + "</sheetData></worksheet>" }
     ]);
   }
   /*XLSX-END*/
@@ -475,7 +446,7 @@ body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family
     recs.forEach(function(r, i){
       var x = res(r), li = document.createElement("li"); li.className = "srow";
       var box = document.createElement("div"); box.className = "stxt";
-      var a = document.createElement("b"); a.textContent = r.nama;
+      var a = document.createElement("b"); a.textContent = r.nama + (r.pt ? " · " + r.pt : "");
       var s = document.createElement("small");
       s.textContent = r.tgl + " · expose " + (x.e === null ? "—" : fmt(x.e)) + " · sumber daya " + (x.s === null ? "—" : fmt(x.s));
       box.appendChild(a); box.appendChild(s);
@@ -490,12 +461,12 @@ body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family
   function put(id, v){ var el = $(id); el.value = (v === null || v === undefined) ? "" : String(v).replace(".", ","); el.dispatchEvent(new Event("input")); }
 
   $("save").addEventListener("click", function(){
-    var r = { t: num($("f-t").value), bj: num($("f-bj").value), pe: num($("f-pe").value), te: num($("f-te").value), ps: num($("f-ps").value), ts: num($("f-ts").value) };
+    var r = {};
+    Object.keys(TXT).forEach(function(k){ r[k] = $(TXT[k]).value.trim(); });
+    Object.keys(NUM).forEach(function(k){ r[k] = num($(NUM[k]).value); });
     var x = res(r);
     if (x.e === null && x.s === null) { msg("Isi tebal, berat jenis, panjang, dan tinggi dulu supaya ada hasil yang bisa disimpan."); return; }
-    var src = $("src"), name = $("f-nama").value.trim();
-    r.sumber = src.value ? src.options[src.selectedIndex].text : "Manual";
-    r.nama = name || (src.value ? r.sumber : "Hitungan " + (recs.length + 1));
+    r.nama = r.nama || "Hitungan " + (recs.length + 1);
     r.tgl = stamp();
     recs.push(r);
     msg(persist() ? "Tersimpan di perangkat ini." : "Tidak bisa menyimpan di perangkat ini. Ekspor ke Excel sebelum menutup aplikasi.");
@@ -505,9 +476,8 @@ body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family
     var b = e.target.closest("button"); if (!b) return;
     var i = parseInt(b.getAttribute("data-i"), 10), r = recs[i]; if (!r) return;
     if (b.getAttribute("data-a") === "del") { recs.splice(i, 1); persist(); render(); msg("Catatan dihapus."); return; }
-    var src = $("src"); src.value = ""; src.dispatchEvent(new Event("change"));
-    $("f-nama").value = r.nama;
-    put("f-t", r.t); put("f-bj", r.bj); put("f-pe", r.pe); put("f-te", r.te); put("f-ps", r.ps); put("f-ts", r.ts);
+    Object.keys(TXT).forEach(function(k){ $(TXT[k]).value = r[k] || ""; });
+    Object.keys(NUM).forEach(function(k){ put(NUM[k], r[k]); });
     msg("Catatan dimuat ke isian di atas.");
   });
   $("clearSaved").addEventListener("click", function(){
