@@ -136,7 +136,7 @@ body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family
     </div>
     <div id="coal" hidden>
             <div class="grid2">
-        <label class="fld span2"><span>Nama penambang</span><input id="f-nama" type="text" autocomplete="off"></label>
+        <label class="fld span2"><span>Lokasi</span><input id="f-nama" type="text" autocomplete="off"></label>
         <label class="fld span2"><span>Nama perusahaan</span><input id="f-pt" type="text" autocomplete="off"></label>
         <label class="fld"><span>Koordinat X</span><input id="f-x" inputmode="decimal" autocomplete="off" placeholder="500000"></label>
         <label class="fld"><span>Koordinat Y</span><input id="f-y" inputmode="decimal" autocomplete="off" placeholder="9900000"></label>
@@ -148,15 +148,15 @@ body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family
         <label class="fld"><span>Tebal (m)</span><input id="f-t" inputmode="decimal" autocomplete="off"></label>
         <label class="fld"><span>Berat jenis (ton/m³)</span><input id="f-bj" inputmode="decimal" autocomplete="off" value="1,3"></label>
         <label class="fld"><span>Panjang expose (m)</span><input id="f-pe" inputmode="decimal" autocomplete="off"></label>
-        <label class="fld"><span>Tinggi expose (m)</span><input id="f-te" inputmode="decimal" autocomplete="off"></label>
+        <label class="fld"><span>Lebar expose (m)</span><input id="f-te" inputmode="decimal" autocomplete="off"></label>
         <label class="fld"><span>Panjang sumber daya (m)</span><input id="f-ps" inputmode="decimal" autocomplete="off"></label>
-        <label class="fld"><span>Tinggi sumber daya (m)</span><input id="f-ts" inputmode="decimal" autocomplete="off"></label>
+        <label class="fld"><span>Lebar sumber daya (m)</span><input id="f-ts" inputmode="decimal" autocomplete="off"></label>
       </div>
       <div class="out" aria-live="polite">
         <div><small>Estimasi expose</small><b id="o-e">—</b></div>
         <div><small>Estimasi sumber daya</small><b id="o-s">—</b></div>
       </div>
-      <p class="note">Tonase (ton) = tebal × panjang × tinggi × berat jenis. Isi kolom yang kamu punya; hasil yang datanya belum lengkap tidak dihitung.</p>
+      <p class="note">Tonase (ton) = tebal × panjang × lebar × berat jenis. Isi kolom yang kamu punya; hasil yang datanya belum lengkap tidak dihitung.</p>
             <div class="actions">
         <button class="btn" id="save" type="button">Simpan hitungan</button>
         <button class="hist-btn" id="reset" type="button">Kosongkan isian</button>
@@ -405,7 +405,7 @@ body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family
     return /^-?\d+([.,]\d+)?$/.test(v) ? cn(ref, v.replace(",", ".")) : cs(ref, v);
   }
   function buildXlsx(list){
-    var head = ["No", "Nama penambang", "Nama perusahaan", "Tanggal simpan", "Koordinat X", "Koordinat Y", "Strike (°)", "Dip (°)", "Tebal (m)", "Berat jenis (ton/m³)", "Panjang expose (m)", "Tinggi expose (m)", "Panjang sumber daya (m)", "Tinggi sumber daya (m)", "Estimasi expose (ton)", "Estimasi sumber daya (ton)", "Keterangan"];
+    var head = ["No", "Lokasi", "Nama perusahaan", "Tanggal simpan", "Koordinat X", "Koordinat Y", "Strike (°)", "Dip (°)", "Tebal (m)", "Berat jenis (ton/m³)", "Panjang expose (m)", "Lebar expose (m)", "Panjang sumber daya (m)", "Lebar sumber daya (m)", "Estimasi expose (ton)", "Estimasi sumber daya (ton)", "Keterangan"];
     var cols = "ABCDEFGHIJKLMNOPQ", rows = '<row r="1">', i;
     for (i = 0; i < head.length; i++) rows += cs(cols[i] + "1", head[i], 1);
     rows += "</row>";
@@ -465,7 +465,7 @@ body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family
     Object.keys(TXT).forEach(function(k){ r[k] = $(TXT[k]).value.trim(); });
     Object.keys(NUM).forEach(function(k){ r[k] = num($(NUM[k]).value); });
     var x = res(r);
-    if (x.e === null && x.s === null) { msg("Isi tebal, berat jenis, panjang, dan tinggi dulu supaya ada hasil yang bisa disimpan."); return; }
+    if (x.e === null && x.s === null) { msg("Isi tebal, berat jenis, panjang, dan lebar dulu supaya ada hasil yang bisa disimpan."); return; }
     r.nama = r.nama || "Hitungan " + (recs.length + 1);
     r.tgl = stamp();
     recs.push(r);
